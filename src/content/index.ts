@@ -36,3 +36,13 @@ function toContactLinks(source: Contact): ContactLinks {
     ? { ...links, cv: { label: "CV (PDF)", href: source.cvPdfPath } }
     : links;
 }
+
+// Skill groups (ticket 04)
+import { skillGroups } from "./data/skills";
+import type { SkillGroup } from "./types";
+export type { SkillGroup, SkillItem, SkillLogo } from "./types";
+
+/** The résumé's five skill groups, in display order. */
+export function getSkillGroups(): readonly SkillGroup[] {
+  return skillGroups;
+}
