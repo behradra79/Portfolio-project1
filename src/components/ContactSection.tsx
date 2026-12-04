@@ -1,7 +1,10 @@
+import { getContactCharacter } from "@/content";
+import { ContactCharacter } from "./ContactCharacter";
 import { ContactLinks } from "./ContactLinks";
 import styles from "./ContactSection.module.css";
 
 export function ContactSection() {
+  const { bubble } = getContactCharacter();
   return (
     <section
       id="contact"
@@ -16,7 +19,12 @@ export function ContactSection() {
           Hiring a Product Owner or Product Manager for streaming? Get in
           touch.
         </p>
-        <ContactLinks variant="prominent" />
+        <div className={styles.actions}>
+          <ContactCharacter bubble={bubble} />
+          <div className={styles.links}>
+            <ContactLinks variant="prominent" />
+          </div>
+        </div>
       </div>
     </section>
   );

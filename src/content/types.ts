@@ -85,3 +85,9 @@ export type SkillGroup = {
   readonly title: string;
   readonly items: readonly SkillItem[];
 };
+
+/** The walking character in the Contact section. */
+export type ContactCharacter = {
+  /** Speech bubble line shown once he stops. Rendered as real text. */
+  readonly bubble: string;
+};

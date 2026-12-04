@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getContactCharacter,
   getContactLinks,
   getEducationTimeline,
   getProfile,
@@ -40,6 +41,14 @@ describe("contact links", () => {
 
   it("exposes no phone number", () => {
     expect(Object.keys(getContactLinks())).not.toContain("phone");
+  });
+});
+
+describe("contact character", () => {
+  it("greets visitors with the agreed speech bubble line", () => {
+    expect(getContactCharacter().bubble).toBe(
+      "Hey! Hiring a Product Owner for streaming? Let's talk.",
+    );
   });
 });
 

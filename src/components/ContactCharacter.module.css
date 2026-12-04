@@ -1,0 +1,123 @@
+/*
+ * Sprite: public/images/contact-character-walk.webp, 8 frames of 192×256 in
+ * one row. Frame 1 is standing; frames 2–8 are the walk cycle (facing right).
+ * background-position-x of n/7 × 100% shows frame n+1 (0-based n).
+ */
+.scene {
+  --character-height: 8rem;
+  /* Walk cycles × cycle duration = walk duration, so he lands on frame 1. */
+  --walk-cycles: 2;
+  --cycle-duration: 0.75s;
+  --walk-duration: 1.5s;
+  /* From just beyond the viewport's left edge to his place in the container. */
+  --walk-from: calc(
+    max(var(--gutter), (100vw - var(--content-max)) / 2 + var(--gutter)) +
+      var(--character-height) * 0.75
+  );
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.walker {
+  flex: none;
+  height: var(--character-height);
+  aspect-ratio: 3 / 4;
+}
+
+.sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/contact-character-walk.webp");
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+}
+
+.bubble {
+  position: relative;
+  min-width: 0;
+  max-width: 16rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  box-shadow: 0 0 18px var(--color-glow);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+/* Tail pointing back at the character. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-left: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/*
+ * Before the walk-in, hide the character only when it will actually play:
+ * motion allowed and scripting on. Otherwise "waiting" looks like "standing".
+ * The bubble uses opacity so its text stays in the accessibility tree.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .walker[data-pose="waiting"] {
+    visibility: hidden;
+  }
+
+  .scene:not([data-pose="standing"]) .bubble {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.96);
+  }
+
+  .walker[data-pose="walking"] {
+    animation: walk-in var(--walk-duration) linear;
+  }
+
+  .walker[data-pose="walking"] .sprite {
+    animation: walk-cycle var(--cycle-duration) steps(7) var(--walk-cycles);
+  }
+}
+
+@keyframes walk-in {
+  from {
+    transform: translateX(calc(-1 * var(--walk-from)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes walk-cycle {
+  from {
+    background-position-x: calc(100% / 7);
+  }
+  to {
+    background-position-x: calc(800% / 7);
+  }
+}
+
+@media (min-width: 48rem) {
+  .scene {
+    --character-height: 12.5rem;
+    --walk-cycles: 3;
+    --walk-duration: 2.25s;
+  }
+
+  .bubble {
+    font-size: var(--text-base);
+  }
+}
