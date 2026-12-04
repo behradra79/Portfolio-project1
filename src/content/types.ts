@@ -66,3 +66,22 @@ export type ContactLinks = {
   readonly linkedIn: ContactLink;
   readonly cv?: ContactLink;
 };
+
+/**
+ * Logo identifiers: simple-icons slugs for the tools that have a free,
+ * monochrome logo (see docs/research/skill-logos.md). Tools outside this
+ * list render as text-only chips.
+ */
+export type SkillLogo = "jira" | "confluence" | "figma" | "python" | "claude";
+
+export type SkillItem = {
+  /** Concise label from the résumé. No ratings. */
+  readonly label: string;
+  /** Only Tools items carry a logo, and only where a free one exists. */
+  readonly logo?: SkillLogo;
+};
+
+export type SkillGroup = {
+  readonly title: string;
+  readonly items: readonly SkillItem[];
+};

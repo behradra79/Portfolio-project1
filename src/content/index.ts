@@ -91,3 +91,13 @@ export function getCaseStudies(): readonly CaseStudy[] {
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug);
 }
+
+// Skill groups (ticket 04)
+import { skillGroups } from "./data/skills";
+import type { SkillGroup } from "./types";
+export type { SkillGroup, SkillItem, SkillLogo } from "./types";
+
+/** The résumé's five skill groups, in display order. */
+export function getSkillGroups(): readonly SkillGroup[] {
+  return skillGroups;
+}
