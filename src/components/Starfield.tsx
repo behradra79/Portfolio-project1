@@ -222,17 +222,28 @@ export function Starfield({ intensity = "full" }: { intensity?: StarfieldIntensi
       sync();
     });
 
-    resize();
-    draw(false);
-    observer.observe(canvas);
-    reducedQuery.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("resize", onResize);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onPointerLeave);
-    sync();
+    const start = () => {
+      resize();
+      draw(false);
+      observer.observe(canvas);
+      reducedQuery.addEventListener("change", sync);
+      document.addEventListener("visibilitychange", sync);
+      window.addEventListener("resize", onResize);
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onPointerLeave);
+      sync();
+    };
+
+    // Purely decorative: wait until the main thread is idle so the starfield
+    // never competes with first paint or hydration.
+    const idle = "requestIdleCallback" in window;
+    const startHandle = idle
+      ? window.requestIdleCallback(start, { timeout: 1500 })
+      : window.setTimeout(start, 200);
 
     return () => {
+      if (idle) window.cancelIdleCallback(startHandle);
+      else window.clearTimeout(startHandle);
       stop();
       cancelAnimationFrame(resizeFrame);
       observer.disconnect();
