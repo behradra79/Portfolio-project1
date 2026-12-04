@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getContactLinks, getProfile } from "@/content";
+import { getContactCharacter, getContactLinks, getProfile } from "@/content";
 
 describe("profile", () => {
   it("presents Behrad's name, title, pitch and location line", () => {
@@ -35,5 +35,13 @@ describe("contact links", () => {
 
   it("exposes no phone number", () => {
     expect(Object.keys(getContactLinks())).not.toContain("phone");
+  });
+});
+
+describe("contact character", () => {
+  it("greets visitors with the agreed speech bubble line", () => {
+    expect(getContactCharacter().bubble).toBe(
+      "Hey! Hiring a Product Owner for streaming? Let's talk.",
+    );
   });
 });

@@ -37,3 +37,9 @@ export type ContactLinks = {
   readonly linkedIn: ContactLink;
   readonly cv?: ContactLink;
 };
+
+/** The walking character in the Contact section. */
+export type ContactCharacter = {
+  /** Speech bubble line shown once he stops. Rendered as real text. */
+  readonly bubble: string;
+};

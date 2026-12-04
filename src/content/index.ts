@@ -4,11 +4,17 @@
  * interface. Later additions (Case Studies, skill groups, timelines) belong
  * here as further getters.
  */
-import { contact } from "./data/contact";
+import { contact, contactCharacter } from "./data/contact";
 import { profile } from "./data/profile";
-import type { Contact, ContactLinks, Profile } from "./types";
+import type {
+  Contact,
+  ContactCharacter,
+  ContactLinks,
+  Profile,
+} from "./types";
 
 export type {
+  ContactCharacter,
   ContactLink,
   ContactLinks,
   EmailLink,
@@ -21,6 +27,10 @@ export function getProfile(): Profile {
 
 export function getContactLinks(): ContactLinks {
   return toContactLinks(contact);
+}
+
+export function getContactCharacter(): ContactCharacter {
+  return contactCharacter;
 }
 
 function toContactLinks(source: Contact): ContactLinks {

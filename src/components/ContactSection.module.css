@@ -1,6 +1,8 @@
 .contact {
   padding-block: var(--space-16);
   border-top: 1px solid var(--color-border);
+  /* The character walks in from beyond the left edge: never scroll for it. */
+  overflow-x: clip;
 }
 
 .inner {
@@ -17,4 +19,34 @@
 .lead {
   color: var(--color-text-muted);
   max-width: 40rem;
+}
+
+/*
+ * Character and bubble sit in their own box, never on top of the buttons:
+ * above the stacked buttons on narrow screens, beside them when there's room.
+ */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.links > ul {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 48rem) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-8);
+  }
+
+  .links > ul {
+    flex-direction: row;
+    align-items: center;
+  }
 }
