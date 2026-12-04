@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getProfile } from "@/content";
 import "./globals.css";
 
-const poppins = Poppins({
+// Self-hosted so builds never depend on reaching Google Fonts (SIL OFL, see ./fonts).
+const poppins = localFont({
   variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  src: [
+    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700" },
+  ],
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
 });
 
