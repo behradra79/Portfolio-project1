@@ -42,6 +42,7 @@ All portfolio content lives in typed data files under **`src/content/data/`**:
 
 - `profile.ts` — name, title, pitch, location line
 - `contact.ts` — email, LinkedIn URL, CV PDF path
+- `case-studies/` — one file per Case Study (Problem, Contribution, Methods & Tools, Outcome), listed in `case-studies/index.ts`. Every Outcome statement needs a `qualitative`, `scope` or `estimate` tag; the build fails without one. Read them with `getCaseStudies()` and `getCaseStudy(slug)`; types are in `src/content/case-study-types.ts`.
 
 Pages and components read content only through the content module's interface in `src/content/index.ts` (`getProfile()`, `getContactLinks()`); the types are in `src/content/types.ts`.
 

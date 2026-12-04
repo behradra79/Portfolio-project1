@@ -7,6 +7,8 @@
 import { contact } from "./data/contact";
 import { profile } from "./data/profile";
 import type { Contact, ContactLinks, Profile } from "./types";
+import type { CaseStudy } from "./case-study-types";
+import { caseStudies } from "./data/case-studies";
 
 export type {
   ContactLink,
@@ -35,4 +37,24 @@ function toContactLinks(source: Contact): ContactLinks {
   return source.cvPdfPath
     ? { ...links, cv: { label: "CV (PDF)", href: source.cvPdfPath } }
     : links;
+}
+
+// --- Case Studies -----------------------------------------------------------
+
+export type {
+  CaseStudy,
+  CaseStudyDiagramId,
+  CaseStudyLinks,
+  OutcomeStatement,
+  OutcomeTag,
+} from "./case-study-types";
+
+/** All Case Studies in display order. */
+export function getCaseStudies(): readonly CaseStudy[] {
+  return [...caseStudies].sort((a, b) => a.order - b.order);
+}
+
+/** The Case Study with this slug, or undefined if there is none. */
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((caseStudy) => caseStudy.slug === slug);
 }
