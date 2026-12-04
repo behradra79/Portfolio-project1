@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+// Override with PW_PORT when 3100 is taken (e.g. several checkouts at once).
+const PORT = Number(process.env.PW_PORT) || 3100;
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 // Tests always run against a production build. In CI the build step runs

@@ -6,13 +6,24 @@
  */
 import { contact } from "./data/contact";
 import { profile } from "./data/profile";
-import type { Contact, ContactLinks, Profile } from "./types";
+import { education, work } from "./data/timelines";
+import type {
+  Contact,
+  ContactLinks,
+  Profile,
+  TimelineEntry,
+  TimelineEntrySource,
+} from "./types";
+import type { CaseStudy } from "./case-study-types";
+import { caseStudies } from "./data/case-studies";
 
 export type {
+  About,
   ContactLink,
   ContactLinks,
   EmailLink,
   Profile,
+  TimelineEntry,
 } from "./types";
 
 export function getProfile(): Profile {
@@ -21,6 +32,30 @@ export function getProfile(): Profile {
 
 export function getContactLinks(): ContactLinks {
   return toContactLinks(contact);
+}
+
+/** Work history, newest first, years only. */
+export function getWorkTimeline(): readonly TimelineEntry[] {
+  return toTimeline(work);
+}
+
+/** Education, newest first, years only. */
+export function getEducationTimeline(): readonly TimelineEntry[] {
+  return toTimeline(education);
+}
+
+function toTimeline(
+  source: readonly TimelineEntrySource[],
+): readonly TimelineEntry[] {
+  const endYear = (e: TimelineEntrySource) =>
+    e.end === "present" ? Infinity : (e.end ?? e.start);
+  return [...source]
+    .sort((a, b) => b.start - a.start || endYear(b) - endYear(a))
+    .map(({ organisation, role, start, end }) => ({
+      organisation,
+      role,
+      years: end === undefined ? `${start}` : `${start}–${end}`,
+    }));
 }
 
 function toContactLinks(source: Contact): ContactLinks {
@@ -35,4 +70,24 @@ function toContactLinks(source: Contact): ContactLinks {
   return source.cvPdfPath
     ? { ...links, cv: { label: "CV (PDF)", href: source.cvPdfPath } }
     : links;
+}
+
+// --- Case Studies -----------------------------------------------------------
+
+export type {
+  CaseStudy,
+  CaseStudyDiagramId,
+  CaseStudyLinks,
+  OutcomeStatement,
+  OutcomeTag,
+} from "./case-study-types";
+
+/** All Case Studies in display order. */
+export function getCaseStudies(): readonly CaseStudy[] {
+  return [...caseStudies].sort((a, b) => a.order - b.order);
+}
+
+/** The Case Study with this slug, or undefined if there is none. */
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((caseStudy) => caseStudy.slug === slug);
 }

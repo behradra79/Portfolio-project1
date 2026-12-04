@@ -25,6 +25,18 @@ test.describe("starfield", () => {
     );
   });
 
+  for (const path of ["/about", "/work/tv-store-journey-mapping"]) {
+    test(`${path} has one calm starfield`, async ({ page }) => {
+      await page.goto(path);
+      await expect(starfield(page)).toHaveCount(1);
+      await expect(starfield(page)).toHaveAttribute("aria-hidden", "true");
+      await expect(starfield(page)).toHaveAttribute(
+        "data-intensity",
+        "calm",
+      );
+    });
+  }
+
   test("never blocks clicks on the hero and contact links", async ({
     page,
   }) => {
