@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Starfield } from "@/components/Starfield";
 import { Timeline } from "@/components/Timeline";
 import {
   getEducationTimeline,
@@ -19,6 +20,7 @@ export default function AboutPage() {
   const { about } = profile;
   return (
     <div className={`container ${styles.page}`}>
+      <Starfield intensity="calm" />
       <header className={styles.intro}>
         <h1 className={styles.title}>About me</h1>
         <p className={styles.subtitle}>

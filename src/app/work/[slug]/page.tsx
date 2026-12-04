@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArcSection } from "@/components/ArcSection";
 import { OutcomeStatement } from "@/components/OutcomeStatement";
+import { Starfield } from "@/components/Starfield";
 import { getCaseStudies, getCaseStudy, getProfile } from "@/content";
 import styles from "./page.module.css";
 
@@ -29,6 +30,7 @@ export default async function CaseStudyPage({
 
   return (
     <article className={`container ${styles.page}`}>
+      <Starfield intensity="calm" />
       <header className={styles.header}>
         <p className={styles.eyebrow}>
           <Link href="/#work">Selected work</Link> · Case Study

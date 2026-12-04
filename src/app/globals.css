@@ -78,3 +78,9 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* Glowing headings over the space backdrop (CSS only). */
+h1,
+h2 {
+  text-shadow: var(--glow-heading);
+}
