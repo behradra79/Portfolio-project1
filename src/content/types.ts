@@ -11,6 +11,35 @@ export type Profile = {
   readonly pitch: string;
   /** Location line, e.g. "Based in Tehran · works with a team in Zagreb". */
   readonly location: string;
+  /** About text: home teaser plus the About page's sections. */
+  readonly about: About;
+};
+
+/** About text, written in the first person. Each list is paragraphs. */
+export type About = {
+  /** One or two sentences for the home page About teaser. */
+  readonly teaser: string;
+  readonly introduction: readonly string[];
+  readonly learningJourney: readonly string[];
+  readonly interests: readonly string[];
+};
+
+/**
+ * One authored timeline entry. Years only: `end` is omitted for a
+ * single-year entry, or "present" for an ongoing one.
+ */
+export type TimelineEntrySource = {
+  readonly organisation: string;
+  readonly role: string;
+  readonly start: number;
+  readonly end?: number | "present";
+};
+
+/** A timeline entry as rendered, with its years formatted, e.g. "2024–2026". */
+export type TimelineEntry = {
+  readonly organisation: string;
+  readonly role: string;
+  readonly years: string;
 };
 
 /**

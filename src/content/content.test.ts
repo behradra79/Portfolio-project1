@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getContactCharacter, getContactLinks, getProfile } from "@/content";
+import {
+  getContactCharacter,
+  getContactLinks,
+  getEducationTimeline,
+  getProfile,
+  getWorkTimeline,
+} from "@/content";
 
 describe("profile", () => {
   it("presents Behrad's name, title, pitch and location line", () => {
@@ -43,5 +49,55 @@ describe("contact character", () => {
     expect(getContactCharacter().bubble).toBe(
       "Hey! Hiring a Product Owner for streaming? Let's talk.",
     );
+  });
+});
+
+describe("work timeline", () => {
+  it("lists roles newest first, with years only", () => {
+    expect(
+      getWorkTimeline().map((e) => [e.organisation, e.role, e.years]),
+    ).toEqual([
+      ["UniqCast", "Associate Product Manager", "2026–present"],
+      ["UniqCast", "Associate Researcher", "2024–2026"],
+      ["UniqCast", "Product Manager Intern", "2024"],
+      ["Namava", "Product Manager Intern", "2023–2024"],
+      ["SnappTrip", "Data Analyst", "2021"],
+    ]);
+  });
+});
+
+describe("education timeline", () => {
+  it("lists studies newest first, with years only", () => {
+    expect(
+      getEducationTimeline().map((e) => [e.organisation, e.role, e.years]),
+    ).toEqual([
+      [
+        "Tarbiat Modares University",
+        "Master's, Data Analysis and System Modeling",
+        "2024–present",
+      ],
+      [
+        "Amirkabir University of Technology",
+        "BSc Industrial Engineering",
+        "2018–2023",
+      ],
+    ]);
+  });
+});
+
+describe("about text", () => {
+  it("has a teaser, introduction, learning journey and interests", () => {
+    const { about } = getProfile();
+    expect(about.teaser.trim().length).toBeGreaterThan(0);
+    for (const part of [
+      about.introduction,
+      about.learningJourney,
+      about.interests,
+    ]) {
+      expect(part.length).toBeGreaterThan(0);
+      for (const paragraph of part) {
+        expect(paragraph.trim().length).toBeGreaterThan(0);
+      }
+    }
   });
 });
