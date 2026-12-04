@@ -6,13 +6,22 @@
  */
 import { contact } from "./data/contact";
 import { profile } from "./data/profile";
-import type { Contact, ContactLinks, Profile } from "./types";
+import { education, work } from "./data/timelines";
+import type {
+  Contact,
+  ContactLinks,
+  Profile,
+  TimelineEntry,
+  TimelineEntrySource,
+} from "./types";
 
 export type {
+  About,
   ContactLink,
   ContactLinks,
   EmailLink,
   Profile,
+  TimelineEntry,
 } from "./types";
 
 export function getProfile(): Profile {
@@ -21,6 +30,30 @@ export function getProfile(): Profile {
 
 export function getContactLinks(): ContactLinks {
   return toContactLinks(contact);
+}
+
+/** Work history, newest first, years only. */
+export function getWorkTimeline(): readonly TimelineEntry[] {
+  return toTimeline(work);
+}
+
+/** Education, newest first, years only. */
+export function getEducationTimeline(): readonly TimelineEntry[] {
+  return toTimeline(education);
+}
+
+function toTimeline(
+  source: readonly TimelineEntrySource[],
+): readonly TimelineEntry[] {
+  const endYear = (e: TimelineEntrySource) =>
+    e.end === "present" ? Infinity : (e.end ?? e.start);
+  return [...source]
+    .sort((a, b) => b.start - a.start || endYear(b) - endYear(a))
+    .map(({ organisation, role, start, end }) => ({
+      organisation,
+      role,
+      years: end === undefined ? `${start}` : `${start}–${end}`,
+    }));
 }
 
 function toContactLinks(source: Contact): ContactLinks {
