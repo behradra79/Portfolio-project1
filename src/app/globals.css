@@ -49,6 +49,35 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
+/* Off-screen until focused; then the first thing a keyboard user sees. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:hover {
+  color: var(--color-on-accent);
+}
+
+/* Focus lands on <main> via the skip link; no ring around the whole page. */
+main:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--content-max);
