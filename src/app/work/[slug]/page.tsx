@@ -2,39 +2,36 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArcSection } from "@/components/ArcSection";
+import { ExternalLink } from "@/components/ExternalLink";
 import { OutcomeStatement } from "@/components/OutcomeStatement";
 import { Starfield } from "@/components/Starfield";
-import { caseStudyHref } from "@/components/caseStudyHref";
 import { getDiagram } from "@/components/diagrams/CaseStudyDiagram";
 import { pageMetadata } from "@/config/page-metadata";
 import {
-  getCaseStudies,
+  caseStudyHref,
   getCaseStudy,
   getNextCaseStudy,
-  getProfile,
+  type ContactLink,
 } from "@/content";
+import type { CaseStudyParams } from "./static-params";
 import styles from "./page.module.css";
 
-export function generateStaticParams() {
-  return getCaseStudies().map(({ slug }) => ({ slug }));
-}
+export { generateStaticParams } from "./static-params";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+type Props = { params: Promise<CaseStudyParams> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const caseStudy = getCaseStudy((await params).slug);
   if (!caseStudy) return {};
   return pageMetadata({
-    title: `${caseStudy.seo.title} · ${getProfile().name}`,
+    title: caseStudy.seo.title,
     description: caseStudy.seo.description,
     path: caseStudyHref(caseStudy.slug),
     type: "article",
   });
 }
 
-export default async function CaseStudyPage({
-  params,
-}: PageProps<"/work/[slug]">) {
+export default async function CaseStudyPage({ params }: Props) {
   const caseStudy = getCaseStudy((await params).slug);
   if (!caseStudy) notFound();
   const next = getNextCaseStudy(caseStudy.slug);
@@ -42,8 +39,9 @@ export default async function CaseStudyPage({
   const externalLinks = [
     { label: "Live site", href: caseStudy.links?.liveSite },
     { label: "Source code", href: caseStudy.links?.sourceCode },
-  ].filter((link): link is { label: string; href: string } => !!link.href);
+  ].filter((link): link is ContactLink => !!link.href);
 
+  // Arc content is static, authored text: its position is a stable key.
   return (
     <article className={`container ${styles.page}`}>
       <Starfield intensity="calm" />
@@ -57,15 +55,9 @@ export default async function CaseStudyPage({
           <ul className={styles.links}>
             {externalLinks.map(({ label, href }) => (
               <li key={label}>
-                <a
-                  href={href}
-                  className={styles.externalLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <ExternalLink href={href} className={styles.externalLink}>
                   {label}
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
+                </ExternalLink>
               </li>
             ))}
           </ul>
@@ -75,29 +67,29 @@ export default async function CaseStudyPage({
       {diagram}
 
       <ArcSection id="problem" heading="Problem">
-        {caseStudy.problem.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {caseStudy.problem.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </ArcSection>
 
       <ArcSection id="contribution" heading="Contribution">
-        {caseStudy.contribution.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {caseStudy.contribution.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </ArcSection>
 
       <ArcSection id="methods-and-tools" heading="Methods & Tools">
         <ul>
-          {caseStudy.methodsAndTools.map((item) => (
-            <li key={item}>{item}</li>
+          {caseStudy.methodsAndTools.map((item, index) => (
+            <li key={index}>{item}</li>
           ))}
         </ul>
       </ArcSection>
 
       <ArcSection id="outcome" heading="Outcome">
         <ul>
-          {caseStudy.outcome.map((statement) => (
-            <OutcomeStatement key={statement.text} statement={statement} />
+          {caseStudy.outcome.map((statement, index) => (
+            <OutcomeStatement key={index} statement={statement} />
           ))}
         </ul>
       </ArcSection>

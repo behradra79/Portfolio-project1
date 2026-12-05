@@ -16,11 +16,6 @@
   text-shadow: var(--glow-heading);
 }
 
-.lead {
-  color: var(--color-text-muted);
-  max-width: 40rem;
-}
-
 /*
  * Character and bubble sit in their own box, never on top of the buttons:
  * above the stacked buttons on narrow screens, beside them when there's room.

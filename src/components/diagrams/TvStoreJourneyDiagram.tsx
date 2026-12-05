@@ -12,12 +12,12 @@ export function TvStoreJourneyDiagram() {
       description={`Diagram of the Viewer journey through the TV Store: ${STEPS.join(", then ")}. The same four steps are drawn in three parallel lanes, one each for Smart TV, web and mobile. A marker under each step shows where the platform differences between the lanes were compared and documented side by side.`}
     >
       <div className={styles.journey}>
-        {LANES.map((lane) => (
-          <div key={lane} className={styles.lane}>
+        {LANES.map((lane, laneIndex) => (
+          <div key={laneIndex} className={styles.lane}>
             <span className={styles.laneLabel}>{lane}</span>
             <ol className={styles.steps}>
-              {STEPS.map((step) => (
-                <li key={step} className={styles.step}>
+              {STEPS.map((step, index) => (
+                <li key={index} className={styles.step}>
                   {step}
                 </li>
               ))}
@@ -27,8 +27,8 @@ export function TvStoreJourneyDiagram() {
         <div className={`${styles.lane} ${styles.diffLane}`}>
           <span className={styles.laneLabel}>Compared</span>
           <ol className={styles.steps}>
-            {STEPS.map((step) => (
-              <li key={step} className={styles.diff}>
+            {STEPS.map((_step, index) => (
+              <li key={index} className={styles.diff}>
                 <span className={styles.diffMark}>≠</span> differences
               </li>
             ))}

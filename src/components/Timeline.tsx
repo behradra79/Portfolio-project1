@@ -18,9 +18,9 @@ export function Timeline({ title, headingId, entries }: TimelineProps) {
         {title}
       </h2>
       <ol className={styles.list}>
-        {entries.map((entry) => (
+        {entries.map((entry, index) => (
           <li
-            key={`${entry.organisation}-${entry.role}-${entry.years}`}
+            key={index}
             className={styles.entry}
           >
             <span className={styles.years}>{entry.years}</span>

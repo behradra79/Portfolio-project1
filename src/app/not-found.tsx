@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageTitle } from "@/config/page-metadata";
+import { getProfile } from "@/content";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Page not found · Behrad Rahmani",
-  description:
-    "This page doesn't exist on Behrad Rahmani's portfolio. Head back to the home page for his Case Studies.",
+  title: pageTitle("Page not found"),
+  description: `This page doesn't exist on ${getProfile().name}'s portfolio. Head back to the home page for his Case Studies.`,
   robots: { index: false },
 };
 

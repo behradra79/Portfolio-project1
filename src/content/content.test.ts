@@ -17,6 +17,14 @@ describe("profile", () => {
       "Based in Tehran · works with a team in Zagreb",
     );
   });
+
+  it("introduces him as based in Tehran, working with a team in Zagreb", () => {
+    const [opening] = getProfile().about.introduction;
+    expect(opening).toMatch(/Associate Product Manager at UniqCast/);
+    expect(opening).toMatch(/based in Tehran/);
+    expect(opening).toMatch(/team in Zagreb/);
+    expect(opening).not.toMatch(/UniqCast in Zagreb/);
+  });
 });
 
 describe("contact links", () => {

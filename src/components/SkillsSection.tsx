@@ -17,7 +17,7 @@ export function SkillsSection() {
         <div className={styles.grid}>
           {groups.map((group, index) => (
             <SkillGroupCard
-              key={group.title}
+              key={index}
               group={group}
               headingId={`skills-group-${index + 1}`}
             />
@@ -47,16 +47,16 @@ function SkillGroupCard({
         aria-labelledby={headingId}
         className={isChips ? styles.chips : styles.list}
       >
-        {group.items.map((item) =>
+        {group.items.map((item, index) =>
           isChips ? (
-            <li key={item.label} className={styles.chip}>
+            <li key={index} className={styles.chip}>
               {item.logo ? (
                 <ToolLogo logo={item.logo} className={styles.logo} />
               ) : null}
               <span>{item.label}</span>
             </li>
           ) : (
-            <li key={item.label} className={styles.item}>
+            <li key={index} className={styles.item}>
               {item.label}
             </li>
           ),

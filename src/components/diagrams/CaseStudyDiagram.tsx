@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { CaseStudyDiagramId } from "@/content/case-study-types";
+import type { CaseStudyDiagramId } from "@/content";
 import { AiDocsWorkflowDiagram } from "./AiDocsWorkflowDiagram";
 import { PortfolioBuildDiagram } from "./PortfolioBuildDiagram";
 import { TvStoreJourneyDiagram } from "./TvStoreJourneyDiagram";
@@ -12,9 +12,7 @@ const DIAGRAMS = {
   "portfolio-build": <PortfolioBuildDiagram />,
 } as const satisfies Record<CaseStudyDiagramId, ReactElement>;
 
-/** The diagram a Case Study's diagram identifier names, if one exists. */
-export function getDiagram(id: string): ReactElement | undefined {
-  return Object.hasOwn(DIAGRAMS, id)
-    ? DIAGRAMS[id as CaseStudyDiagramId]
-    : undefined;
+/** The diagram a Case Study's diagram identifier names. */
+export function getDiagram(id: CaseStudyDiagramId): ReactElement {
+  return DIAGRAMS[id];
 }

@@ -10,7 +10,7 @@ export const profile = {
     teaser:
       "I came to product through industrial engineering and data analysis. Today I'm an Associate Product Manager at UniqCast, working on streaming products for Smart TV, web and mobile.",
     introduction: [
-      "I'm an Associate Product Manager at UniqCast in Zagreb. I run weekly and sprint planning, prioritise the backlog, and write user stories and requirements in Jira and Confluence.",
+      "I'm an Associate Product Manager at UniqCast, based in Tehran and working with a team in Zagreb. I run weekly and sprint planning, prioritise the backlog, and write user stories and requirements in Jira and Confluence.",
       "I review designs in Figma and coordinate frontend and backend work so features ship as intended. I also build dashboards, do market and competitor research, and look after the Operator Guides, including an AI-assisted documentation workflow.",
     ],
     learningJourney: [

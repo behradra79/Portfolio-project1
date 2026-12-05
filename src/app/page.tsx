@@ -12,7 +12,7 @@ import { getProfile } from "@/content";
 const profile = getProfile();
 
 export const metadata: Metadata = pageMetadata({
-  title: `${profile.name} · ${profile.title}`,
+  title: { absolute: `${profile.name} · ${profile.title}` },
   description: profile.pitch,
   path: "/",
 });

@@ -1,4 +1,5 @@
 import { getContactLinks } from "@/content";
+import { ExternalLink } from "./ExternalLink";
 import styles from "./ContactLinks.module.css";
 
 type Props = {
@@ -19,27 +20,15 @@ export function ContactLinks({ variant = "prominent" }: Props) {
         </a>
       </li>
       <li>
-        <a
-          className={styles.secondary}
-          href={linkedIn.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <ExternalLink className={styles.secondary} href={linkedIn.href}>
           {linkedIn.label}
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        </ExternalLink>
       </li>
       {cv && (
         <li>
-          <a
-            className={styles.secondary}
-            href={cv.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <ExternalLink className={styles.secondary} href={cv.href}>
             {cv.label}
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
+          </ExternalLink>
         </li>
       )}
     </ul>

@@ -20,8 +20,8 @@ export function UsageAndErrorDashboardsDiagram() {
             Watch time by channel / show / genre
           </p>
           <div className={styles.bars}>
-            {RANKED_SHAPE.map((size) => (
-              <span key={size} className={`${styles.bar} ${styles[size]}`} />
+            {RANKED_SHAPE.map((size, index) => (
+              <span key={index} className={`${styles.bar} ${styles[size]}`} />
             ))}
           </div>
         </div>
@@ -30,8 +30,8 @@ export function UsageAndErrorDashboardsDiagram() {
             Errors by device / region / network
           </p>
           <div className={styles.tiles}>
-            {ERROR_GROUPS.map((group) => (
-              <span key={group} className={styles.tileHeader}>
+            {ERROR_GROUPS.map((group, index) => (
+              <span key={index} className={styles.tileHeader}>
                 {group}
               </span>
             ))}

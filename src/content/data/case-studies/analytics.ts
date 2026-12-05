@@ -12,14 +12,14 @@ export const analytics = {
     "Feature discussions needed a clear view of which channels, shows and genres Viewers actually spent their time on. Engineering needed to see where errors were happening, and how often, before it could narrow down why.",
   ],
   contribution: [
-    "I built dashboards in Excel and in an internal analytics platform, using 180 days of product usage data.",
+    "I built dashboards in Excel and in UStatia, an internal analytics platform, using 180 days of product usage data.",
     "I ranked channels, shows and genres by watch time, so the most-watched content was visible at a glance.",
     "I set up dashboards that grouped errors by type and compared how often they occurred across devices, regions and networks.",
     "I brought these views into feature discussions and shared the error comparisons with engineering. Engineering owned the investigation and the fixes; my part was the analysis and the dashboards.",
   ],
   methodsAndTools: [
     "Excel dashboards",
-    "An internal analytics platform",
+    "UStatia, an internal analytics platform",
     "Ranking content by watch time",
     "Grouping errors by type and comparing frequency across devices, regions and networks",
   ],

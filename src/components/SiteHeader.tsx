@@ -6,9 +6,7 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const { name } = getProfile();
   const { linkedIn, cv } = getContactLinks();
-  const externalLinks = (cv ? [linkedIn, cv] : [linkedIn]).map(
-    ({ label, href }) => ({ label, href }),
-  );
+  const externalLinks = cv ? [linkedIn, cv] : [linkedIn];
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>

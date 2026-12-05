@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { caseStudyHref } from "@/components/caseStudyHref";
 import { absoluteUrl } from "@/config/page-metadata";
-import { getCaseStudies } from "@/content";
+import { caseStudyHref, getCaseStudies } from "@/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

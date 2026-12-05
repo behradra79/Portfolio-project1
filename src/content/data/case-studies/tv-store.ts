@@ -8,8 +8,7 @@ export const tvStore = {
   order: 1,
   problem: [
     "A white-label OTT app lets each Operator run a TV service under its own brand. Inside it, the TV Store is where Viewers browse and buy channel packages, add-ons and content.",
-    "The TV Store had to work on Smart TV, web and mobile, but the existing Viewer journeys on each platform had grown separately. There was no single picture of how browsing, choosing a package, buying and getting access actually worked on each one, or where they differed.",
-    "Without that picture, requirements risked being written for one platform and quietly not fitting another.",
+    "The TV Store had to work consistently on Smart TV, web and mobile, but each app behaved differently, and there was no single shared description of how it should look and work.",
   ],
   contribution: [
     "I researched how a TV Store in a white-label OTT app should look and work.",

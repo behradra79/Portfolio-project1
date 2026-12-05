@@ -1,6 +1,5 @@
 import Link from "next/link";
-import type { CaseStudy } from "@/content";
-import { caseStudyHref } from "./caseStudyHref";
+import { caseStudyHref, type CaseStudy } from "@/content";
 import styles from "./CaseStudyCard.module.css";
 
 type Props = {

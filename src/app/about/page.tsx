@@ -12,9 +12,8 @@ import styles from "./page.module.css";
 const profile = getProfile();
 
 export const metadata: Metadata = pageMetadata({
-  title: `About · ${profile.name}`,
-  description:
-    "How Behrad Rahmani moved from industrial engineering and data analysis into product management for streaming, with his work and education timelines.",
+  title: "About",
+  description: `How ${profile.name} moved from industrial engineering and data analysis into product management for streaming, with his work and education timelines.`,
   path: "/about",
 });
 
@@ -28,8 +27,8 @@ export default function AboutPage() {
         <p className={styles.subtitle}>
           {profile.title} · {profile.location}
         </p>
-        {about.introduction.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {about.introduction.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </header>
 
@@ -37,8 +36,8 @@ export default function AboutPage() {
         <h2 id="journey-heading" className={styles.heading}>
           Learning journey
         </h2>
-        {about.learningJourney.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {about.learningJourney.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </section>
 
@@ -46,8 +45,8 @@ export default function AboutPage() {
         <h2 id="interests-heading" className={styles.heading}>
           Interests
         </h2>
-        {about.interests.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {about.interests.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </section>
 

@@ -142,6 +142,36 @@ describe("AI workflow Case Study", () => {
   });
 });
 
+describe("TV Store Case Study Problem", () => {
+  it("states the approved framing: consistency across differing apps, no shared description", () => {
+    const problem = getCaseStudy(TV_STORE_SLUG)!.problem.join("\n");
+    expect(problem).toMatch(/consistently on Smart TV, web and mobile/);
+    expect(problem).toMatch(/each app behaved differently/);
+    expect(problem).toMatch(/no single shared description/);
+    expect(problem).not.toMatch(/grown separately|quietly not fitting/);
+  });
+});
+
+describe("AI workflow Case Study Contribution", () => {
+  it("says Behrad writes the guides, built the workflow and reviews every draft himself", () => {
+    const contribution = getCaseStudies()[2].contribution.join("\n");
+    expect(contribution).toMatch(/I write the Operator Guides/);
+    expect(contribution).toMatch(/I built a reusable workflow/);
+    expect(contribution).toMatch(/I review every AI draft myself/);
+  });
+});
+
+describe("Analytics Case Study", () => {
+  it("names UStatia alongside Excel", () => {
+    const text = [
+      ...getCaseStudies()[1].contribution,
+      ...getCaseStudies()[1].methodsAndTools,
+    ].join("\n");
+    expect(text).toMatch(/UStatia, an internal analytics platform/);
+    expect(text).toMatch(/Excel/);
+  });
+});
+
 describe("external links", () => {
   it("only the portfolio Case Study has live site or source code links", () => {
     const withLinks = getCaseStudies()

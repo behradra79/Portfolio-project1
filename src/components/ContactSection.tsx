@@ -15,10 +15,6 @@ export function ContactSection() {
         <h2 id="contact-heading" className={styles.heading}>
           Contact
         </h2>
-        <p className={styles.lead}>
-          Hiring a Product Owner or Product Manager for streaming? Get in
-          touch.
-        </p>
         <div className={styles.actions}>
           <ContactCharacter bubble={bubble} />
           <div className={styles.links}>

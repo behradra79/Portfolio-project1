@@ -1,22 +1,23 @@
 /**
  * The content module: the only way pages and components read portfolio
- * content. Authored data lives in `./data`; this file is its read-only
- * interface. Later additions (Case Studies, skill groups, timelines) belong
- * here as further getters.
+ * content (profile, contact links, timelines, Case Studies, skill groups).
+ * Authored data lives in `./data`; this file is its read-only interface.
  */
+import type { CaseStudy } from "./case-study-types";
+import { caseStudies } from "./data/case-studies";
 import { contact, contactCharacter } from "./data/contact";
 import { profile } from "./data/profile";
+import { skillGroups } from "./data/skills";
 import { education, work } from "./data/timelines";
 import type {
   Contact,
   ContactCharacter,
   ContactLinks,
   Profile,
+  SkillGroup,
   TimelineEntry,
   TimelineEntrySource,
 } from "./types";
-import type { CaseStudy } from "./case-study-types";
-import { caseStudies } from "./data/case-studies";
 
 export type {
   About,
@@ -25,6 +26,9 @@ export type {
   ContactLinks,
   EmailLink,
   Profile,
+  SkillGroup,
+  SkillItem,
+  SkillLogo,
   TimelineEntry,
 } from "./types";
 
@@ -98,21 +102,24 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug);
 }
 
+/** The URL of a Case Study page. Matches the `src/app/work/[slug]` route. */
+export function caseStudyHref(slug: string) {
+  return `/work/${slug}` as const;
+}
+
 /**
  * The Case Study after this one in display order; the last wraps to the
- * first. Undefined for an unknown slug.
+ * first. Undefined for an unknown slug, or when there is no other Case Study.
  */
 export function getNextCaseStudy(slug: string): CaseStudy | undefined {
   const ordered = getCaseStudies();
+  if (ordered.length < 2) return undefined;
   const index = ordered.findIndex((caseStudy) => caseStudy.slug === slug);
   if (index === -1) return undefined;
   return ordered[(index + 1) % ordered.length];
 }
 
-// Skill groups (ticket 04)
-import { skillGroups } from "./data/skills";
-import type { SkillGroup } from "./types";
-export type { SkillGroup, SkillItem, SkillLogo } from "./types";
+// --- Skill groups -----------------------------------------------------------
 
 /** The résumé's five skill groups, in display order. */
 export function getSkillGroups(): readonly SkillGroup[] {

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import type { ContactLink } from "@/content";
+import { ExternalLink } from "./ExternalLink";
 import styles from "./SiteNav.module.css";
-
-type ExternalLink = { readonly label: string; readonly href: string };
 
 type Props = {
   /** LinkedIn and, once configured, the CV. */
-  externalLinks: readonly ExternalLink[];
+  externalLinks: readonly ContactLink[];
 };
 
 // Absolute "/#..." hrefs so section links also work from other pages.
@@ -81,15 +81,9 @@ export function SiteNav({ externalLinks }: Props) {
           <ul className={styles.external}>
             {externalLinks.map((link) => (
               <li key={link.href}>
-                <a
-                  className={styles.link}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <ExternalLink className={styles.link} href={link.href}>
                   {link.label}
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
+                </ExternalLink>
               </li>
             ))}
           </ul>

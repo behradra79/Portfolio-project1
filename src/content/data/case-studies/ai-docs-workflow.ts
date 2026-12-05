@@ -13,7 +13,7 @@ export const aiDocsWorkflow = {
   contribution: [
     "I write the Operator Guides for new features.",
     "I built a reusable workflow that combines AI-assisted drafting, using generative AI tools such as ChatGPT and Claude, with human review.",
-    "The AI tools produce a draft; a person reviews every guide before it is used.",
+    "The AI tools produce a draft, and I review every AI draft myself before the guide is used, which takes an estimated 30 minutes per guide.",
   ],
   methodsAndTools: [
     "Generative AI tools such as ChatGPT and Claude for drafting",

@@ -15,8 +15,8 @@ export function PortfolioBuildDiagram() {
       description="Diagram of how this site is built, in three stages. Data files: the content lives in typed TypeScript data files. Pages: Next.js generates the pages statically from those files. Deploy: the site is tested in GitHub Actions and served by Vercel."
     >
       <ol className={styles.pipeline}>
-        {STAGES.map(({ name, detail }) => (
-          <li key={name} className={styles.stage}>
+        {STAGES.map(({ name, detail }, index) => (
+          <li key={index} className={styles.stage}>
             <span className={styles.stageName}>{name}</span>
             <span className={styles.stageDetail}>{detail}</span>
           </li>
