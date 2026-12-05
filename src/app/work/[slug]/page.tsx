@@ -5,6 +5,7 @@ import { ArcSection } from "@/components/ArcSection";
 import { OutcomeStatement } from "@/components/OutcomeStatement";
 import { Starfield } from "@/components/Starfield";
 import { caseStudyHref } from "@/components/caseStudyHref";
+import { pageMetadata } from "@/config/page-metadata";
 import {
   getCaseStudies,
   getCaseStudy,
@@ -22,10 +23,12 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const caseStudy = getCaseStudy((await params).slug);
   if (!caseStudy) return {};
-  return {
+  return pageMetadata({
     title: `${caseStudy.seo.title} · ${getProfile().name}`,
     description: caseStudy.seo.description,
-  };
+    path: caseStudyHref(caseStudy.slug),
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({

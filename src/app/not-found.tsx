@@ -4,6 +4,9 @@ import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
   title: "Page not found · Behrad Rahmani",
+  description:
+    "This page doesn't exist on Behrad Rahmani's portfolio. Head back to the home page for his Case Studies.",
+  robots: { index: false },
 };
 
 export default function NotFound() {

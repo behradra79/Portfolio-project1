@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Starfield } from "@/components/Starfield";
 import { Timeline } from "@/components/Timeline";
+import { pageMetadata } from "@/config/page-metadata";
 import {
   getEducationTimeline,
   getProfile,
@@ -10,11 +11,12 @@ import styles from "./page.module.css";
 
 const profile = getProfile();
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: `About · ${profile.name}`,
   description:
     "How Behrad Rahmani moved from industrial engineering and data analysis into product management for streaming, with his work and education timelines.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   const { about } = profile;

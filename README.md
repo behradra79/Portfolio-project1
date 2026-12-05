@@ -48,6 +48,13 @@ Pages and components read content only through the content module's interface in
 
 **Adding the CV:** put the PDF in `public/` (e.g. `public/behrad-rahmani-cv.pdf`) and set `cvPdfPath: "/behrad-rahmani-cv.pdf"` in `src/content/data/contact.ts`. The CV link then appears in the Contact section and footer.
 
+## SEO, sharing and analytics
+
+- **Site URL:** `siteUrl` in `src/config/site.ts` is the only place the domain lives. Canonical and Open Graph URLs, the sitemap, robots rules and JSON-LD all derive from it (via `absoluteUrl()` / `pageMetadata()` in `src/config/page-metadata.ts`).
+- **Sitemap and robots:** `src/app/sitemap.ts` and `src/app/robots.ts`; new Case Studies are listed automatically.
+- **Share images:** `opengraph-image.tsx` files (home, About, each Case Study) render the space-style card from `src/components/ShareImage.tsx` at build time, with the default font (no remote fetch).
+- **Analytics:** Vercel Analytics (`@vercel/analytics`), cookie-free, so there is no consent banner. It only reports once deployed on Vercel with Analytics enabled in the project.
+
 ## Design tokens
 
 Colours, type scale, spacing and radii are CSS custom properties in `src/styles/tokens.css`. Headings use Poppins and body text uses Inter, both self-hosted via `next/font`.

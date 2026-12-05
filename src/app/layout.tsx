@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { siteConfig } from "@/config/site";
 import { getProfile } from "@/content";
 import "./globals.css";
 
@@ -26,6 +28,9 @@ const inter = localFont({
 const profile = getProfile();
 
 export const metadata: Metadata = {
+  // Resolves relative metadata URLs (e.g. Open Graph images) against the
+  // single site-URL setting.
+  metadataBase: new URL(siteConfig.siteUrl),
   title: `${profile.name} · ${profile.title}`,
   description: profile.pitch,
 };
@@ -37,6 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        {/* Cookie-free page analytics; needs no consent banner. */}
+        <Analytics />
       </body>
     </html>
   );
