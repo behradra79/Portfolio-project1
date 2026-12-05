@@ -4,14 +4,14 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Home page renders the hero with name, title, pitch, location line and an "Email me" button
-- [ ] Contact section and footer show email and LinkedIn; the CV link is absent while no PDF is configured
-- [ ] Profile and contact content live in typed data, read only through the content module's interface; the contact type has no phone field
-- [ ] LinkedIn opens https://www.linkedin.com/in/behradrahmani/ in a new tab; email is `mailto:behrad.ra79@gmail.com`
-- [ ] Semantic landmarks (header, main, footer) and a single h1
-- [ ] Vitest: contact data has a valid email and LinkedIn URL, and no CV link when none is configured
-- [ ] Playwright: mailto and LinkedIn links are correct; no horizontal scroll at 375, 768 and 1280 px
-- [ ] CI runs lint, typecheck, Vitest, Playwright and the production build on every push, and passes
-- [ ] README stub with setup, dev, test and build commands
+- [x] Home page renders the hero with name, title, pitch, location line and an "Email me" button
+- [x] Contact section and footer show email and LinkedIn; the CV link is absent while no PDF is configured
+- [x] Profile and contact content live in typed data, read only through the content module's interface; the contact type has no phone field
+- [x] LinkedIn opens https://www.linkedin.com/in/behradrahmani/ in a new tab; email is `mailto:behrad.ra79@gmail.com`
+- [x] Semantic landmarks (header, main, footer) and a single h1
+- [x] Vitest: contact data has a valid email and LinkedIn URL, and no CV link when none is configured
+- [x] Playwright: mailto and LinkedIn links are correct; no horizontal scroll at 375, 768 and 1280 px
+- [x] CI runs lint, typecheck, Vitest, Playwright and the production build on every push, and passes
+- [x] README stub with setup, dev, test and build commands

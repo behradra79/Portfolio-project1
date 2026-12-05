@@ -4,10 +4,10 @@
 
 **Blocked by:** 02, 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Desktop nav bar with Work, Skills, About and a highlighted Contact
-- [ ] Mobile menu is keyboard operable, announces its open/closed state, and closes on navigation and Escape
-- [ ] Skip link appears on focus and moves focus to main content
-- [ ] Visible focus ring on every interactive element
-- [ ] Playwright: every nav item reaches its target from the home page and from a Case Study page, at desktop and mobile widths
+- [x] Desktop nav bar with Work, Skills, About and a highlighted Contact
+- [x] Mobile menu is keyboard operable, announces its open/closed state, and closes on navigation and Escape
+- [x] Skip link appears on focus and moves focus to main content
+- [x] Visible focus ring on every interactive element
+- [x] Playwright: every nav item reaches its target from the home page and from a Case Study page, at desktop and mobile widths

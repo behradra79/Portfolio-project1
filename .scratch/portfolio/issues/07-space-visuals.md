@@ -4,13 +4,13 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Full intensity on hero and contact; calm intensity on other pages
-- [ ] Constellation lines and light parallax on fine pointers only
-- [ ] Slow ambient drift on touch devices
-- [ ] Static frame with reduced motion
-- [ ] Animation pauses when off-screen or the tab is hidden
-- [ ] Canvas is hidden from assistive technology and never blocks clicks or text selection
-- [ ] Body text keeps WCAG AA contrast over the starfield and glow
-- [ ] Lighthouse performance on mobile stays at 95 or above with the starfield running
+- [x] Full intensity on hero and contact; calm intensity on other pages
+- [x] Constellation lines and light parallax on fine pointers only
+- [x] Slow ambient drift on touch devices
+- [x] Static frame with reduced motion
+- [x] Animation pauses when off-screen or the tab is hidden
+- [x] Canvas is hidden from assistive technology and never blocks clicks or text selection
+- [x] Body text keeps WCAG AA contrast over the starfield and glow
+- [x] Lighthouse performance on mobile stays at 95 or above with the starfield running

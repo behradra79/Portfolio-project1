@@ -10,10 +10,10 @@ No screenshots and no fake data. Each Case Study references its diagram through 
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Four diagrams, each rendered on its Case Study page
-- [ ] Every diagram has a text alternative conveying the same information
-- [ ] Only the AI workflow diagram contains numbers, and they carry the "estimated" label
-- [ ] Diagrams stay legible at 375 px (reflow or scale, no horizontal page scroll)
-- [ ] Vitest: every Case Study's diagram identifier maps to an existing diagram
+- [x] Four diagrams, each rendered on its Case Study page
+- [x] Every diagram has a text alternative conveying the same information
+- [x] Only the AI workflow diagram contains numbers, and they carry the "estimated" label
+- [x] Diagrams stay legible at 375 px (reflow or scale, no horizontal page scroll)
+- [x] Vitest: every Case Study's diagram identifier maps to an existing diagram

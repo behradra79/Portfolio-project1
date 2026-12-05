@@ -4,13 +4,13 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Case Study type enforces all four Arc parts and a tag on every Outcome statement (untagged claims don't compile)
-- [ ] Content module exposes "list Case Studies in order" and "get Case Study by slug"
-- [ ] Home page "Selected work" section shows the TV Store card with title, summary and link
-- [ ] The Case Study page is statically generated, shows the four Arc sections with correct heading hierarchy, and has its own page title and description
-- [ ] Copy uses glossary terms (TV Store, Viewer, Operator) and names no clients
-- [ ] Unknown slugs show the styled not-found page with a link home
-- [ ] Vitest: slugs unique and URL-safe; every Arc part non-empty; every Outcome statement tagged; SEO title and description present
-- [ ] Playwright: card navigates to the Case Study page; page title correct; unknown slug shows not-found
+- [x] Case Study type enforces all four Arc parts and a tag on every Outcome statement (untagged claims don't compile)
+- [x] Content module exposes "list Case Studies in order" and "get Case Study by slug"
+- [x] Home page "Selected work" section shows the TV Store card with title, summary and link
+- [x] The Case Study page is statically generated, shows the four Arc sections with correct heading hierarchy, and has its own page title and description
+- [x] Copy uses glossary terms (TV Store, Viewer, Operator) and names no clients
+- [x] Unknown slugs show the styled not-found page with a link home
+- [x] Vitest: slugs unique and URL-safe; every Arc part non-empty; every Outcome statement tagged; SEO title and description present
+- [x] Playwright: card navigates to the Case Study page; page title correct; unknown slug shows not-found

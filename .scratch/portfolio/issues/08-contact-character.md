@@ -4,12 +4,12 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Walk-in starts when the contact section enters the viewport, plays once, ends on the standing frame
-- [ ] Speech bubble text is real, selectable text
-- [ ] Mobile layout: smaller character above the stacked buttons
-- [ ] Reduced motion: standing character and bubble shown immediately
-- [ ] Character never covers or blocks the contact buttons
-- [ ] Sprite asset is optimised for the web
-- [ ] Playwright: with reduced motion emulated, the character is visible in its standing state and the bubble text is present without waiting
+- [x] Walk-in starts when the contact section enters the viewport, plays once, ends on the standing frame
+- [x] Speech bubble text is real, selectable text
+- [x] Mobile layout: smaller character above the stacked buttons
+- [x] Reduced motion: standing character and bubble shown immediately
+- [x] Character never covers or blocks the contact buttons
+- [x] Sprite asset is optimised for the web
+- [x] Playwright: with reduced motion emulated, the character is visible in its standing state and the bubble text is present without waiting

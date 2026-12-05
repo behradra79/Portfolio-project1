@@ -8,10 +8,10 @@ The timeline is a reusable component; all content comes from the content module.
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] About teaser on the home page links to the About page
-- [ ] About page has its own title and description, introduction, learning journey and interests
-- [ ] Work and education timelines show the entries above, newest first, years only
-- [ ] Timelines sit side by side at desktop width and stack on mobile
-- [ ] Playwright: About page loads; no horizontal scroll at 375, 768 and 1280 px
+- [x] About teaser on the home page links to the About page
+- [x] About page has its own title and description, introduction, learning journey and interests
+- [x] Work and education timelines show the entries above, newest first, years only
+- [x] Timelines sit side by side at desktop width and stack on mobile
+- [x] Playwright: About page loads; no horizontal scroll at 375, 768 and 1280 px

@@ -4,12 +4,12 @@
 
 **Blocked by:** 03, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Unique title and description on home, About, each Case Study and not-found
-- [ ] Sitemap lists home, About and all four Case Studies; robots rules allow indexing
-- [ ] JSON-LD Person data on the home page with no phone or address
-- [ ] Open Graph images for home and each Case Study
-- [ ] All absolute URLs derive from the single site-URL setting
-- [ ] Vercel Analytics enabled; no cookies set and no banner
-- [ ] Playwright: each page exposes its title, description and OG image metadata; sitemap responds and lists all routes
+- [x] Unique title and description on home, About, each Case Study and not-found
+- [x] Sitemap lists home, About and all four Case Studies; robots rules allow indexing
+- [x] JSON-LD Person data on the home page with no phone or address
+- [x] Open Graph images for home and each Case Study
+- [x] All absolute URLs derive from the single site-URL setting
+- [x] Vercel Analytics enabled; no cookies set and no banner
+- [x] Playwright: each page exposes its title, description and OG image metadata; sitemap responds and lists all routes

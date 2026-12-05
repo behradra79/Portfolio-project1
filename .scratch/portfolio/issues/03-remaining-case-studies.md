@@ -10,12 +10,12 @@ Each Case Study page ends with a "next Case Study" link.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Four cards in the order above; each links to its page
-- [ ] Outcome statements tagged `estimate` always render with an "estimated" label
-- [ ] Only the portfolio Case Study shows live and source links; the other three show none
-- [ ] Contribution sections separate Behrad's work from the team's
-- [ ] "Next Case Study" link on every page (the last wraps to the first)
-- [ ] Vitest: exactly four Case Studies in the agreed order; AI workflow figures tagged `estimate`; only the portfolio has external links
-- [ ] Playwright: all four routes load with their own title and description; the AI workflow page shows the "estimated" label
+- [x] Four cards in the order above; each links to its page
+- [x] Outcome statements tagged `estimate` always render with an "estimated" label
+- [x] Only the portfolio Case Study shows live and source links; the other three show none
+- [x] Contribution sections separate Behrad's work from the team's
+- [x] "Next Case Study" link on every page (the last wraps to the first)
+- [x] Vitest: exactly four Case Studies in the agreed order; AI workflow figures tagged `estimate`; only the portfolio has external links
+- [x] Playwright: all four routes load with their own title and description; the AI workflow page shows the "estimated" label

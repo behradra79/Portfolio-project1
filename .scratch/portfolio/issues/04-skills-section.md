@@ -4,10 +4,10 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Five groups rendered with the résumé's labels, read through the content module
-- [ ] Logos only in the Tools group, monochrome, decorative to assistive technology (the tool name is the accessible label)
-- [ ] Tools without a free logo render as text chips that look intentional beside logo chips
-- [ ] Layout adapts cleanly at 375, 768 and 1280 px
-- [ ] Vitest: five groups present; every logo identifier used exists in the icon set
+- [x] Five groups rendered with the résumé's labels, read through the content module
+- [x] Logos only in the Tools group, monochrome, decorative to assistive technology (the tool name is the accessible label)
+- [x] Tools without a free logo render as text chips that look intentional beside logo chips
+- [x] Layout adapts cleanly at 375, 768 and 1280 px
+- [x] Vitest: five groups present; every logo identifier used exists in the icon set

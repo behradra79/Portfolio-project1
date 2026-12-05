@@ -4,11 +4,11 @@
 
 **Blocked by:** 06, 07, 08, 09, 10, 11
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Lighthouse 95+ in all four categories, mobile and desktop, on home, About and one Case Study
-- [ ] WCAG 2.2 AA audit passes, with any fixes applied
-- [ ] Manual check done at 375, 768 and 1280 px for every route and contact link
-- [ ] README complete, including where portfolio content lives and how to add the CV
-- [ ] Lint, typecheck, Vitest, Playwright and production build all pass
-- [ ] Written report lists results and any checks that couldn't be completed
+- [x] Lighthouse 95+ in all four categories, mobile and desktop, on home, About and one Case Study
+- [x] WCAG 2.2 AA audit passes, with any fixes applied
+- [x] Manual check done at 375, 768 and 1280 px for every route and contact link
+- [x] README complete, including where portfolio content lives and how to add the CV
+- [x] Lint, typecheck, Vitest, Playwright and production build all pass
+- [x] Written report lists results and any checks that couldn't be completed
