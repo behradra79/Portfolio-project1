@@ -39,8 +39,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        {/* tabIndex lets the skip link move focus here, not just scroll. */}
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter />
         {/* Cookie-free page analytics; needs no consent banner. */}
         <Analytics />

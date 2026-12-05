@@ -1,0 +1,162 @@
+/*
+ * Mobile first: the links sit behind the Menu disclosure and open as a panel
+ * overlaying the page just below the header (SiteHeader is the positioned
+ * ancestor). From 48rem up they form a single bar.
+ */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--color-accent);
+}
+
+/* Three-line icon that turns into a cross while the menu is open. */
+.toggleIcon,
+.toggleIcon::before,
+.toggleIcon::after {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 150ms ease;
+}
+
+.toggleIcon {
+  position: relative;
+}
+
+.toggleIcon::before,
+.toggleIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.toggleIcon::before {
+  top: -5px;
+}
+
+.toggleIcon::after {
+  top: 5px;
+}
+
+.toggle[aria-expanded="true"] .toggleIcon {
+  background: transparent;
+}
+
+.toggle[aria-expanded="true"] .toggleIcon::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] .toggleIcon::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: var(--space-4) var(--gutter) var(--space-6);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu[data-open="true"] {
+  display: block;
+}
+
+.items,
+.external {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.external {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.link,
+.contact {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link {
+  color: var(--color-text);
+}
+
+.link:hover {
+  color: var(--color-accent-strong);
+}
+
+.contact {
+  padding-inline: var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.contact:hover {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+@media (min-width: 48rem) {
+  .toggle {
+    display: none;
+  }
+
+  .menu,
+  .menu[data-open="true"] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .items,
+  .external {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .external {
+    margin: 0;
+    padding: 0 0 0 var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+}

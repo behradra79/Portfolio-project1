@@ -1,0 +1,326 @@
+/*
+ * Case Study diagrams. Drawn with tokens only; every layout reflows inside
+ * its own width (stacking on narrow screens), so nothing overflows at 375 px.
+ */
+
+/* ---- TV Store: Viewer journey in platform lanes ---- */
+
+.journey {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lane {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.laneLabel {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  box-shadow: 0 0 12px var(--color-glow);
+  font-size: var(--text-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.diffLane {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.diff {
+  padding: var(--space-1) var(--space-2);
+  border: 1px dashed var(--color-focus);
+  border-radius: var(--radius-pill);
+  color: var(--color-focus);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.diffMark {
+  font-weight: 700;
+}
+
+@container (min-width: 34rem) {
+  .lane {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* Arrow from each step to the next. */
+  .step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--space-4));
+    width: var(--space-4);
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+}
+
+/* ---- Analytics: two dashboard frames, no values ---- */
+
+.dashboards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.frameTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bar {
+  display: block;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-glow);
+}
+
+.s100 { width: 100%; }
+.s80 { width: 80%; }
+.s62 { width: 62%; }
+.s45 { width: 45%; }
+.s30 { width: 30%; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.tileHeader {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.tile {
+  display: block;
+  height: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-nebula-pink);
+  border: 1px solid var(--color-border);
+}
+
+.t1 { background: var(--color-surface); }
+.t2 { background: var(--color-nebula-violet); }
+.t3 { background: var(--color-nebula-pink); border-color: var(--color-accent); }
+
+@media (min-width: 40rem) {
+  .dashboards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- AI workflow: estimated timeline ---- */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.timelineRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.timelineLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.estimate {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* A 4-hour scale: 100% of the track is 240 minutes. */
+.track {
+  display: flex;
+  width: 100%;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.segment {
+  display: block;
+  height: 100%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend .swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 2px;
+}
+
+/* 3 hours solid, then the uncertain fourth hour hatched. */
+.manual {
+  width: 75%;
+  background: var(--color-text-muted);
+}
+
+.manualRange {
+  width: 25%;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-text-muted) 0 4px,
+    transparent 4px 9px
+  );
+}
+
+/* 60 + 30 minutes on the 240-minute scale. */
+.aiDraft {
+  width: 25%;
+  background: var(--color-accent);
+}
+
+.review {
+  width: 12.5%;
+  background: var(--color-focus);
+  box-shadow: 0 0 12px var(--color-glow);
+}
+
+/* ---- Portfolio: data files → pages → deploy ---- */
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  box-shadow: 0 0 12px var(--color-glow);
+}
+
+.stage:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--space-6));
+  height: var(--space-6);
+  transform: translateX(-50%);
+  color: var(--color-text-muted);
+  line-height: var(--space-6);
+}
+
+.stageName {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.stageDetail {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 40rem) {
+  .pipeline {
+    flex-direction: row;
+  }
+
+  .stage {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .stage:not(:last-child)::after {
+    content: "→";
+    left: auto;
+    right: calc(-1 * var(--space-6));
+    top: 50%;
+    bottom: auto;
+    width: var(--space-6);
+    transform: translateY(-50%);
+    text-align: center;
+  }
+}
