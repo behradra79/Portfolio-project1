@@ -137,7 +137,7 @@ A static, dark, space-themed personal site built with Next.js (App Router) and T
 - Profile: name, title "Associate Product Manager · OTT & IPTV", the one-sentence pitch based on the résumé summary, location line "Based in Tehran · works with a team in Zagreb", About text (introduction, learning journey, interests).
 - Skill groups: the résumé's five groups with its labels; the Tools group items carry an optional logo identifier. Logos come from a free icon set where available (findings in the repo's research notes); tools with no free logo render as text-only chips. No ratings.
 - Timelines: years only. Work: UniqCast (Associate Product Manager 2026–present; Associate Researcher 2024–2026; Product Manager Intern 2024), Namava (Product Manager Intern 2023–2024), SnappTrip (Data Analyst 2021). Education: Tarbiat Modares University (Master's, Data Analysis and System Modeling, 2024–present), Amirkabir University of Technology (BSc Industrial Engineering, 2018–2023).
-- Contact: email behrad.ra79@gmail.com (primary), LinkedIn https://www.linkedin.com/in/behradrahmani, CV (optional; link hidden until a PDF path is set). No phone number field exists in the type.
+- Contact: email behrad.ra79@gmail.com (primary), LinkedIn https://www.linkedin.com/in/behrad-rahmani/, CV (optional; link hidden until a PDF path is set). No phone number field exists in the type.
 - Wording uses the glossary: Operator, Viewer, Operator Guide, TV Store, Case Study, Arc and its parts.
 
 ### Routes

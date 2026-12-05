@@ -155,7 +155,7 @@ test.describe("structured data", () => {
     expect(data.name).toBe("Behrad Rahmani");
     expect(data.jobTitle).toBeTruthy();
     expect(data.url).toBe(SITE);
-    expect(data.sameAs).toContain("https://www.linkedin.com/in/behradrahmani");
+    expect(data.sameAs).toContain("https://www.linkedin.com/in/behrad-rahmani/");
     for (const key of ["telephone", "address"]) {
       expect(data).not.toHaveProperty(key);
     }

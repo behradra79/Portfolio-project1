@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const EMAIL_HREF = "mailto:behrad.ra79@gmail.com";
-const LINKEDIN_HREF = "https://www.linkedin.com/in/behradrahmani";
+const LINKEDIN_HREF = "https://www.linkedin.com/in/behrad-rahmani/";
 
 test.describe("home page", () => {
   test("hero shows name, title, pitch, location and an Email me button", async ({

@@ -9,7 +9,7 @@
 - [x] Home page renders the hero with name, title, pitch, location line and an "Email me" button
 - [x] Contact section and footer show email and LinkedIn; the CV link is absent while no PDF is configured
 - [x] Profile and contact content live in typed data, read only through the content module's interface; the contact type has no phone field
-- [x] LinkedIn opens https://www.linkedin.com/in/behradrahmani in a new tab; email is `mailto:behrad.ra79@gmail.com`
+- [x] LinkedIn opens https://www.linkedin.com/in/behrad-rahmani/ in a new tab; email is `mailto:behrad.ra79@gmail.com`
 - [x] Semantic landmarks (header, main, footer) and a single h1
 - [x] Vitest: contact data has a valid email and LinkedIn URL, and no CV link when none is configured
 - [x] Playwright: mailto and LinkedIn links are correct; no horizontal scroll at 375, 768 and 1280 px

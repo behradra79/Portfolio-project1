@@ -62,7 +62,7 @@ Full-page screenshots of all seven routes at three widths, plus reduced-motion a
 
 - **Defect found and fixed:** at 1280 px the four Case Study cards on home wrapped as 3 + 1, leaving one orphan card and a large empty area beside it. See fix 2. 768 px was already 2 × 2; 375 px is a single column.
 - Everything else looked correct: hero, Skills (4 columns at 1280, 2 at 768, 1 at 375), Tools pills wrap cleanly, About timelines side by side at 1280 and stacked below, Case Study diagrams fit at 375 (TV Store lanes stack into 2-column grids; AI workflow bars and legend wrap), 404 page links home, footer contact links present everywhere.
-- Contact links: header LinkedIn, hero "Email me", contact section Email/LinkedIn and footer Email/LinkedIn all point to `mailto:behrad.ra79@gmail.com` or `https://www.linkedin.com/in/behradrahmani` (new tab, labelled "opens in a new tab"). Asserted by existing e2e.
+- Contact links: header LinkedIn, hero "Email me", contact section Email/LinkedIn and footer Email/LinkedIn all point to `mailto:behrad.ra79@gmail.com` or `https://www.linkedin.com/in/behrad-rahmani/` (new tab, labelled "opens in a new tab"). Asserted by existing e2e.
 - Note: in full-page screenshots the fixed starfield canvas only covers the last viewport, so upper sections look starless. This is a screenshot artefact, not a defect; in the browser the canvas is fixed behind the viewport.
 
 ## Fixes made
