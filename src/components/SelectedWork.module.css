@@ -19,8 +19,16 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-6);
+}
+
+/* Two columns, never three: four Case Studies sit as a 2 × 2 grid instead
+   of a row of three with one orphan card. */
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .grid > li {

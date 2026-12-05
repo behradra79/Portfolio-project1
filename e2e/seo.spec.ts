@@ -124,6 +124,22 @@ test.describe("analytics", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByText(/cookie/i)).toHaveCount(0);
   });
+
+  test("pages log no console errors when served outside Vercel", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    page.on("response", (response) => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
+    for (const path of INDEXED_PATHS) {
+      await page.goto(path, { waitUntil: "networkidle" });
+    }
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe("structured data", () => {

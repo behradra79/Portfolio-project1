@@ -48,8 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        {/* Cookie-free page analytics; needs no consent banner. */}
-        <Analytics />
+        {/* Cookie-free page analytics; needs no consent banner. Its script is
+            only served on Vercel (VERCEL is set in Vercel builds), so elsewhere
+            it would 404 and log a console error. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );
