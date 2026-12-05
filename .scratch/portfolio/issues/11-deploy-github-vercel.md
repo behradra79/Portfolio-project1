@@ -4,10 +4,10 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human
+**Status:** done
 
-- [ ] Public GitHub repo with this project pushed
-- [ ] Vercel project connected; production deploys from the default branch; previews per branch
-- [ ] CI passes on GitHub
-- [ ] Site-URL and repo settings point at the real deployment and repo
-- [ ] Custom domain connected (or noted as pending until purchased)
+- [x] Public GitHub repo with this project pushed
+- [x] Vercel project connected; production deploys from the default branch; previews per branch
+- [x] CI passes on GitHub
+- [x] Site-URL and repo settings point at the real deployment and repo
+- [x] Custom domain connected (or noted as pending until purchased): pending, not yet purchased
