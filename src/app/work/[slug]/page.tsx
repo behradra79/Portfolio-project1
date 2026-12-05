@@ -5,6 +5,7 @@ import { ArcSection } from "@/components/ArcSection";
 import { OutcomeStatement } from "@/components/OutcomeStatement";
 import { Starfield } from "@/components/Starfield";
 import { caseStudyHref } from "@/components/caseStudyHref";
+import { getDiagram } from "@/components/diagrams/CaseStudyDiagram";
 import {
   getCaseStudies,
   getCaseStudy,
@@ -34,6 +35,7 @@ export default async function CaseStudyPage({
   const caseStudy = getCaseStudy((await params).slug);
   if (!caseStudy) notFound();
   const next = getNextCaseStudy(caseStudy.slug);
+  const diagram = getDiagram(caseStudy.diagram);
   const externalLinks = [
     { label: "Live site", href: caseStudy.links?.liveSite },
     { label: "Source code", href: caseStudy.links?.sourceCode },
@@ -66,6 +68,8 @@ export default async function CaseStudyPage({
           </ul>
         )}
       </header>
+
+      {diagram}
 
       <ArcSection id="problem" heading="Problem">
         {caseStudy.problem.map((paragraph) => (
