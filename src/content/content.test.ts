@@ -43,8 +43,11 @@ describe("contact links", () => {
     expect(linkedIn.href).toBe("https://www.linkedin.com/in/behradrahmani/");
   });
 
-  it("has no CV link while no PDF is configured", () => {
-    expect(getContactLinks().cv).toBeUndefined();
+  it("links the CV PDF", () => {
+    expect(getContactLinks().cv).toEqual({
+      label: "CV (PDF)",
+      href: "/behrad-rahmani-cv.pdf",
+    });
   });
 
   it("exposes no phone number", () => {

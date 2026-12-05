@@ -86,4 +86,4 @@ These need the live deployment (ticket 11) or are outside what a local build can
 - **Share previews** on LinkedIn/Slack (Open Graph image fetch by real crawlers) need a public URL.
 - **Contact links opened in real clients.** `mailto:` and the LinkedIn URL were checked as hrefs/targets, not by opening a mail client or loading LinkedIn.
 - **Real devices and other browsers.** Checks used Chrome (desktop, with emulated widths and reduced motion). No Safari/Firefox, real iOS/Android or real screen-reader (VoiceOver/NVDA) pass was done; semantic structure was verified via the DOM and axe instead.
-- **CV link.** No CV PDF exists yet (`cvPdfPath: null`), so the CV link could not be checked; README documents how to add it.
+- **CV link.** Added later: `/behrad-rahmani-cv.pdf` (phone number removed from the public copy); covered by Vitest and a Playwright check that it serves as a PDF.

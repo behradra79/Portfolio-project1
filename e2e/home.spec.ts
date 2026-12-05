@@ -37,7 +37,7 @@ test.describe("home page", () => {
   });
 
   for (const region of ["contact", "footer"] as const) {
-    test(`${region} offers email and LinkedIn, and no CV link`, async ({
+    test(`${region} offers email, LinkedIn and the CV`, async ({
       page,
     }) => {
       await page.goto("/");
@@ -55,9 +55,17 @@ test.describe("home page", () => {
       await expect(linkedIn).toHaveAttribute("target", "_blank");
       await expect(linkedIn).toHaveAttribute("rel", /noopener/);
 
-      await expect(scope.getByRole("link", { name: /\bCV\b/ })).toHaveCount(0);
+      await expect(
+        scope.getByRole("link", { name: /\bCV\b/ }).first(),
+      ).toHaveAttribute("href", "/behrad-rahmani-cv.pdf");
     });
   }
+
+  test("serves the CV PDF", async ({ request }) => {
+    const response = await request.get("/behrad-rahmani-cv.pdf");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+  });
 
   for (const width of [375, 768, 1280]) {
     test(`has no horizontal scroll at ${width}px`, async ({ page }) => {

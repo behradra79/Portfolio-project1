@@ -61,12 +61,9 @@ Each Case Study follows the Arc (Problem, Contribution, Methods & Tools, Outcome
 
 Pages and components read content only through the content module's interface in `src/content/index.ts` (`getProfile()`, `getContactLinks()`, `getCaseStudies()`, `getCaseStudy(slug)`, `getSkillGroups()`, `getWorkTimeline()`, ...). After editing, run `npm test` and `npm run build`; the sitemap and share images pick up new Case Studies automatically.
 
-### Adding the CV later
+### Updating the CV
 
-1. Put the PDF in `public/`, e.g. `public/behrad-rahmani-cv.pdf`.
-2. In `src/content/data/contact.ts`, set `cvPdfPath: "/behrad-rahmani-cv.pdf"`.
-
-The CV link then appears in the header, the Contact section and the footer. No code changes are needed.
+The CV is `public/behrad-rahmani-cv.pdf`, linked through `cvPdfPath` in `src/content/data/contact.ts`. To update it, replace that file (keep the phone number out of the public copy). Set `cvPdfPath: null` to hide the CV link in the header, the Contact section and the footer.
 
 ## SEO, sharing and analytics
 
