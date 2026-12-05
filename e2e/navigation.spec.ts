@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const CASE_STUDY_PATH = "/work/tv-store-journey-mapping";
-const LINKEDIN_HREF = "https://www.linkedin.com/in/behradrahmani/";
+const LINKEDIN_HREF = "https://www.linkedin.com/in/behradrahmani";
 
 const NAV_TARGETS = [
   { name: "Work", url: /\/#work$/, region: "Selected work" },

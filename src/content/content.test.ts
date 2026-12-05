@@ -40,7 +40,7 @@ describe("contact links", () => {
     const url = new URL(linkedIn.href);
     expect(url.protocol).toBe("https:");
     expect(url.hostname).toBe("www.linkedin.com");
-    expect(linkedIn.href).toBe("https://www.linkedin.com/in/behradrahmani/");
+    expect(linkedIn.href).toBe("https://www.linkedin.com/in/behradrahmani");
   });
 
   it("links the CV PDF", () => {
