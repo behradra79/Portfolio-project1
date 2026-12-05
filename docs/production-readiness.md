@@ -25,6 +25,18 @@ Default mobile profile (simulated slow 4G, 4× CPU slowdown) and `--preset=deskt
 
 Lighthouse 13 also reports an "Agentic browsing" category; it scored 100 on every run.
 
+### Remaining Case Studies (mobile, after the code-review fixes)
+
+Lighthouse `13.7.0`, default mobile profile, installed Chrome headless, against a local production build.
+
+| Page | Device | Performance / Accessibility / Best Practices / SEO |
+| --- | --- | --- |
+| `/work/streaming-usage-and-error-analytics` | Mobile | **100 / 100 / 100 / 100** |
+| `/work/ai-assisted-operator-guides` | Mobile | **100 / 100 / 100 / 100** (first run 73\*) |
+| `/work/this-portfolio` | Mobile | **100 / 100 / 100 / 100** |
+
+\* As above: the first run's Total Blocking Time (1,640 ms) came from one long task in `_lighthouse-eval.js`, Lighthouse's own injected script. Three immediate re-runs on the unchanged build scored 100 with TBT 10–30 ms, so no change was made. Agentic browsing scored 100 on every run.
+
 ## WCAG 2.2 AA audit
 
 ### Automated (axe)
