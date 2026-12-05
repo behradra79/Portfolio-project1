@@ -25,7 +25,11 @@ export type OutcomeStatement = {
  * Identifies the conceptual diagram drawn for a Case Study. The diagrams
  * themselves are built separately; this only names which one to show.
  */
-export type CaseStudyDiagramId = "tv-store-journey";
+export type CaseStudyDiagramId =
+  | "tv-store-journey"
+  | "usage-and-error-dashboards"
+  | "ai-docs-workflow"
+  | "portfolio-build";
 
 export type CaseStudyLinks = {
   readonly liveSite?: string;

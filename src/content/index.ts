@@ -98,6 +98,17 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug);
 }
 
+/**
+ * The Case Study after this one in display order; the last wraps to the
+ * first. Undefined for an unknown slug.
+ */
+export function getNextCaseStudy(slug: string): CaseStudy | undefined {
+  const ordered = getCaseStudies();
+  const index = ordered.findIndex((caseStudy) => caseStudy.slug === slug);
+  if (index === -1) return undefined;
+  return ordered[(index + 1) % ordered.length];
+}
+
 // Skill groups (ticket 04)
 import { skillGroups } from "./data/skills";
 import type { SkillGroup } from "./types";

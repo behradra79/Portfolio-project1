@@ -1,9 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { getCaseStudies, getCaseStudy } from "@/content";
+import { getCaseStudies, getCaseStudy, getNextCaseStudy } from "@/content";
 
 const TV_STORE_SLUG = "tv-store-journey-mapping";
 
+const AGREED_ORDER = [
+  "Cross-platform journey mapping for an OTT storefront",
+  "Turning streaming usage and error data into product and engineering decisions",
+  "An AI-assisted, human-reviewed workflow for product documentation",
+  "Designing and shipping this portfolio",
+];
+
 describe("Case Studies", () => {
+  it("has exactly four Case Studies, in the agreed order", () => {
+    expect(getCaseStudies().map((c) => c.title)).toEqual(AGREED_ORDER);
+  });
+
   it("lists the TV Store Case Study first", () => {
     const [first] = getCaseStudies();
     expect(first.slug).toBe(TV_STORE_SLUG);
@@ -57,9 +68,7 @@ describe("Case Studies", () => {
 
       it("tags every Outcome statement", () => {
         for (const statement of caseStudy.outcome) {
-          expect(["qualitative", "scope", "estimate"]).toContain(
-            statement.tag,
-          );
+          expect(["qualitative", "scope", "estimate"]).toContain(statement.tag);
           expect(statement.text.trim()).not.toBe("");
         }
       });
@@ -113,5 +122,48 @@ describe("TV Store Case Study", () => {
       /\b(launch|launched|released|shipped|live|revenue|sales|conversion)\b/i,
     );
     expect(outcome).not.toMatch(/\d/);
+  });
+});
+
+describe("AI workflow Case Study", () => {
+  const aiWorkflow = getCaseStudies()[2];
+
+  it("tags every figure in its Outcome as an estimate", () => {
+    const withFigures = aiWorkflow.outcome.filter((s) => /\d/.test(s.text));
+    expect(withFigures.length).toBeGreaterThan(0);
+    for (const statement of withFigures) expect(statement.tag).toBe("estimate");
+  });
+
+  it("states the estimated time per guide and the manual comparison", () => {
+    const outcome = aiWorkflow.outcome.map((s) => s.text).join("\n");
+    expect(outcome).toMatch(/90 minutes/);
+    expect(outcome).toMatch(/30 minutes of human review/);
+    expect(outcome).toMatch(/3–4 hours/);
+  });
+});
+
+describe("external links", () => {
+  it("only the portfolio Case Study has live site or source code links", () => {
+    const withLinks = getCaseStudies()
+      .filter((c) => c.links?.liveSite || c.links?.sourceCode)
+      .map((c) => c.title);
+    expect(withLinks).toEqual(["Designing and shipping this portfolio"]);
+  });
+
+  it("the portfolio has both a live site and a source code link", () => {
+    const { links } = getCaseStudies()[3];
+    expect(links?.liveSite).toMatch(/^https:\/\//);
+    expect(links?.sourceCode).toMatch(/^https:\/\/github\.com\//);
+  });
+});
+
+describe("next Case Study", () => {
+  it("follows the display order and wraps from the last to the first", () => {
+    const titles = getCaseStudies().map((c) => getNextCaseStudy(c.slug)?.title);
+    expect(titles).toEqual([...AGREED_ORDER.slice(1), AGREED_ORDER[0]]);
+  });
+
+  it("has none for an unknown slug", () => {
+    expect(getNextCaseStudy("no-such-case-study")).toBeUndefined();
   });
 });
